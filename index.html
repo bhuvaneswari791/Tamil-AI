@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamil AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <main class="main-panel">
+      <section id="authSection" class="card screen active">
+        <div class="auth-heading">
+          <p class="eyebrow">Tamil AI Assistant</p>
+          <h1>Tamil Chatbot Web App</h1>
+          <p class="auth-subtitle">எந்த மொழியிலும் கேளுங்கள். பதில் தமிழில் மட்டுமே வரும்.</p>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-auth-view="login">Login</button>
+          <button class="tab-btn" type="button" data-auth-view="register">Register</button>
+          <button class="tab-btn" type="button" data-auth-view="forgot">Forgot Password</button>
+        </div>
+
+        <div id="authMessage" class="status-message" aria-live="polite"></div>
+
+        <form id="loginForm" class="auth-form active">
+          <h3>Login</h3>
+          <label>
+            Username
+            <input id="loginUsername" type="text" placeholder="Enter username" required>
+          </label>
+          <label>
+            Password
+            <input id="loginPassword" type="password" placeholder="Enter password" required>
+          </label>
+          <button class="primary-btn" type="submit">Login to Chat</button>
+        </form>
+
+        <form id="registerForm" class="auth-form">
+          <h3>Register</h3>
+          <label>
+            Username
+            <input id="registerUsername" type="text" placeholder="Create username" required>
+          </label>
+          <label>
+            Password
+            <input id="registerPassword" type="password" placeholder="Create password" required>
+          </label>
+          <button class="primary-btn" type="submit">Create Account</button>
+        </form>
+
+        <form id="forgotForm" class="auth-form">
+          <h3>Forgot Password</h3>
+          <label>
+            Username
+            <input id="forgotUsername" type="text" placeholder="Enter username" required>
+          </label>
+          <label>
+            New Password
+            <input id="forgotPassword" type="password" placeholder="Enter new password" required>
+          </label>
+          <button class="primary-btn" type="submit">Reset Password</button>
+        </form>
+      </section>
+
+      <section id="chatSection" class="screen">
+        <div class="chat-layout">
+          <button id="sidebarOverlay" class="sidebar-overlay" type="button" aria-label="Close menu"></button>
+
+          <section id="sidebarCard" class="card sidebar-card">
+            <div class="sidebar-top">
+              <p class="eyebrow">Sidebar</p>
+              <button id="closeSidebarBtn" class="ghost-btn icon-btn" type="button" aria-label="Close menu">Close</button>
+            </div>
+
+            <div class="user-summary">
+              <p class="topbar-label">Logged in as</p>
+              <h3 id="currentUsername">Guest</h3>
+            </div>
+
+            <div class="settings-group">
+              <div class="section-heading">
+                <h4>Menu</h4>
+                <p>Manage your chatbot session from here.</p>
+              </div>
+              <button id="themeToggle" class="ghost-btn" type="button">Dark Mode</button>
+              <button id="clearChatBtn" class="ghost-btn danger-btn" type="button">Clear Chat</button>
+              <button id="logoutBtn" class="ghost-btn" type="button">Logout</button>
+            </div>
+          </section>
+
+          <section class="card chat-card">
+            <div class="chat-header">
+              <div>
+                <h3>Tamil Chat</h3>
+                <p>Input any language. Output will stay in Tamil.</p>
+              </div>
+              <button id="openSidebarBtn" class="ghost-btn menu-btn" type="button">Menu</button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages"></div>
+
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" type="text" placeholder="Type in Tamil, English, Hindi or any language..." autocomplete="off">
+              <button id="sendBtn" class="primary-btn" type="submit">Send</button>
+            </form>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
